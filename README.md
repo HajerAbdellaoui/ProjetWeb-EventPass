@@ -1,4 +1,4 @@
-# EventPass
+# EventPass réalisé par Hajer Al Abdellaoui 3Info G4
 
 ## 1. Présentation du site
 
