@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Adapte la page à la largeur des téléphones -->
+  <title>Accueil - EventPass</title>
+  <link rel="icon" href="data:,">
+  <!-- Icône vide : évite l'erreur 404 de favicon.ico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Accélère le chargement de la police -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Police de la maquette (si hors ligne, Arial est utilisée à la place) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Feuille de style commune à toutes les pages -->
+  <link rel="stylesheet" href="../css/accueil.css">
+  <!-- Feuille de style propre à la page d'accueil -->
+</head>
+<body>
+
+  <!-- ========== EN-TÊTE TRANSPARENT posé sur la bannière ========== -->
+  <header class="entete transparent">
+    <div class="conteneur">
+      <!-- Logo : icône + nom du site -->
+      <a class="logo" href="index.html">
+        <img src="../images/logo-icone.png" alt="" width="46" height="46">
+        <span>EventPass</span>
+      </a>
+      <!-- Menu : les 5 liens de l'énoncé -->
+      <nav>
+        <a href="index.html" class="actif">Accueil</a>
+        <a href="evenements.html">Événements</a>
+        <a href="reservation.html">Réservati on</a>
+        <a href="mes-billets.html">Mes billets</a>
+        <a href="programme.html">Contact</a>
+      </nav>
+      <!-- Loupe : mène au catalogue -->
+      <a class="loupe" href="evenements.html" aria-label="Rechercher un événement">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== BANNIÈRE (le fond est changé par JavaScript) ========== -->
+    <section class="banniere" id="banniere">
+      <div class="conteneur">
+
+        <!-- Colonne de gauche : texte -->
+        <div class="texte-banniere">
+          <h1>Découvrez les événements incontournables !</h1>
+          <p>Concerts, conférences, ateliers...<br>Vivez des expériences uniques.</p>
+          <!-- Ligne remplie par JavaScript : "À l'affiche : ..." -->
+          <p class="affiche" id="affiche"></p>
+          <!-- Bouton "Réserver" demandé par l'énoncé -->
+          <a class="bouton grand" href="evenements.html">
+            Réserver
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <!-- Colonne de droite : compte à rebours -->
+        <div class="compte-a-rebours">
+          <strong>Prochain événement dans :</strong>
+          <div class="chiffres">
+            <!-- Les id permettent à JavaScript de remplacer les "--" -->
+            <div><span id="jours">--</span>Jours</div>
+            <div><span id="heures">--</span>Heures</div>
+            <div><span id="minutes">--</span>Min</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commandes du carrousel : flèche, points, flèche -->
+      <div class="controles">
+        <button class="fleche pleine" id="precedent" aria-label="Événement précédent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <!-- JavaScript crée les points ici -->
+        <div class="points" id="points"></div>
+        <button class="fleche" id="suivant" aria-label="Événement suivant">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== À VENIR + CATÉGORIES (2 colonnes) ========== -->
+    <div class="conteneur deux-colonnes">
+
+      <!-- Colonne de gauche -->
+      <section>
+        <div class="titre-section">
+          <h2>À venir</h2>
+          <a href="evenements.html">Voir tout →</a>
+        </div>
+        <!-- JavaScript place ici les 3 cartes -->
+        <div class="trois-cartes" id="avenir"></div>
+      </section>
+
+      <!-- Colonne de droite -->
+      <section>
+        <div class="titre-section">
+          <h2>Catégories populaires</h2>
+        </div>
+        <div class="categories">
+          <a href="evenements.html" class="categorie">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Concerts
+          </a>
+          <a href="evenements.html" class="categorie">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+            Conférences
+          </a>
+          <a href="evenements.html" class="categorie orange">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.3.2-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>
+            Ateliers
+          </a>
+          <a href="evenements.html" class="categorie orange">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+            Compétitions
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== AVANTAGES ET MODALITÉS D'ACCÈS ========== -->
+    <section class="avantages">
+      <div class="conteneur">
+        <div class="quatre">
+          <div>
+            <svg width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+            Réservation sécurisée (fictive)
+          </div>
+          <div>
+            <svg width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            Accès rapide
+          </div>
+          <div>
+            <svg width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z"/></svg>
+            Événements variés
+          </div>
+          <div>
+            <svg width="38" height="38" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+            Une expérience inoubliable
+          </div>
+        </div>
+        <!-- Modalités d'accès demandées par l'énoncé -->
+        <p class="modalites">Accès sur présentation du billet numérique (fictif). Ouverture des portes 1h avant chaque événement.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="pied">
+    EventPass - Projet pédagogique. Données fictives, aucun paiement réel.
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <!-- D'abord les données -->
+   <script src="../js/storage.js"></script>
+  <script src="../js/accueil.js"></script>
+  <!-- Puis le script de cette page -->
+</body>
+</html>

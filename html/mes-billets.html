@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes billets - EventPass</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/mes-billets.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo-icone.png" alt="" width="46" height="46">
+        <span>EventPass</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="evenements.html">Événements</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="mes-billets.html" class="actif">Mes billets</a>
+        <a href="programme.html">Contact</a>
+      </nav>
+      <a class="loupe" href="evenements.html" aria-label="Rechercher un événement">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="titre-resa">
+      <div class="conteneur">
+        <img src="../images/logo-icone.png" alt="" width="58" height="58">
+        <div>
+          <h1>Mes billets</h1>
+          <p>Retrouvez toutes vos réservations</p>
+        </div>
+      </div>
+      <svg class="deco-billet" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 8h104v26a11 11 0 0 0 0 22v26H8V56a11 11 0 0 0 0-22z"/><path d="M80 18v6M80 42v6M80 66v6"/></svg>
+    </section>
+
+    <section class="conteneur page-billets">
+
+      <!-- Recherche par référence -->
+      <div class="recherche">
+        <input type="text" id="recherche-ref" placeholder="Rechercher par référence..." aria-label="Rechercher un billet par référence" autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </div>
+
+      <p class="compteur" id="compteur-billets" aria-live="polite"></p>
+
+      <!-- Les billets sont placés ici par JavaScript -->
+      <div class="liste-billets" id="billets"></div>
+
+    </section>
+  </main>
+
+  <footer class="pied">
+    EventPass - Projet pédagogique. Données fictives, aucun paiement réel.
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/qrcode.js"></script>
+  <script src="../js/mes-billets.js"></script>
+</body>
+</html>

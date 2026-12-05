@@ -1,0 +1,73 @@
+/* ===== VARIABLES : les couleurs, écrites une seule fois ===== */
+:root {
+  --violet: #5b3df5;        /* violet des boutons */
+  --violet-clair: #7c5cff;  /* violet du soulignement du menu */
+  --nuit: #0e0a2b;          /* bleu nuit */
+  --fond: #f6f5fc;          /* fond de page très clair */
+  --lavande: #e4e5fc;       /* fond des tuiles et de la bande des avantages */
+  --texte: #1a1535;         /* texte presque noir */
+  --gris: #5d587a;          /* texte secondaire */
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }   /* la largeur inclut le padding : calculs plus simples */
+body {
+  margin: 0;                                        /* supprime la marge par défaut */
+  font-family: "Plus Jakarta Sans", Arial, sans-serif; /* police de la maquette, Arial en secours */
+  background: var(--fond);                          /* var() lit une variable définie plus haut */
+  color: var(--texte);                              /* couleur du texte */
+  min-height: 100vh; display: flex; flex-direction: column;                         
+}
+main { flex: 1; }
+
+h1, h2, h3, p { margin: 0; }    /* on gère les espaces nous-mêmes */
+a { color: inherit; text-decoration: none; } /* liens : même couleur que le texte, sans soulignement */
+[hidden] { display: none !important; }
+.conteneur {
+  max-width: 1268px;            /* largeur maximale du contenu */
+  margin: 0 auto;               /* "auto" à gauche et à droite = centré */
+  padding: 0 24px;              /* espace sur les côtés */
+}
+
+/* ===== EN-TÊTE ===== */
+.entete { background: var(--nuit); color: white; }   /* version pleine, pour les autres pages */
+.entete .conteneur {
+  display: flex;                  /* logo, menu et loupe sur une ligne */
+  justify-content: space-between; /* répartis sur toute la largeur */
+  align-items: center;            /* centrés verticalement */
+  height: 70px;                   /* hauteur de la barre */
+}
+.logo { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; } /* icône et mot alignés */
+.logo img {
+  display: block;
+  width: 40px; height: 40px;
+  transform: rotate(-10deg);        /* inclinaison vers la gauche */
+  transition: transform 0.3s;       /* animation douce */
+}
+.logo:hover img { transform: rotate(0deg) scale(1.05); } /* au survol : se redresse */
+.entete nav { display: flex; gap: 28px; }            /* espace entre les liens */
+.entete nav a { font-size: 15px; font-weight: 500; padding: 5px 0; border-bottom: 2px solid transparent; transition: color 0.2s; } /* trait invisible réservé pour le lien actif */
+.entete nav a:hover { color: #cbbfff; }              /* survol : violet clair */
+.entete nav a.actif { border-bottom-color: var(--violet-clair); } /* page courante soulignée */
+.loupe { padding: 6px; display: flex; }              /* zone cliquable plus grande */
+.loupe svg { width: 20px; height: 20px; }
+
+/* ===== BOUTONS ===== */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; /* texte et flèche alignés */
+  background: var(--violet); color: white;           /* violet avec texte blanc */
+  border-radius: 8px;                                /* coins arrondis */
+  padding: 8px 16px; font-weight: 700; font-size: 14px; /* taille du texte */
+  transition: background 0.2s, transform 0.2s;       /* animations douces */
+}
+button.bouton { border: 0; cursor: pointer; font-family: inherit; }
+.bouton:hover { background: #4a2ee0; transform: translateY(-2px); } /* survol : plus foncé et légèrement soulevé */
+.bouton:focus-visible { outline: 3px solid var(--violet-clair); outline-offset: 2px; }
+
+/* ===== PIED DE PAGE ===== */
+.pied { background: linear-gradient(90deg, #5b3df5, #9a6bf7); color: white; text-align: center; padding: 14px; font-size: 13px; } /* même dégradé que la vague : jonction invisible */
+
+/* ===== PETITS ÉCRANS ===== */
+@media (max-width: 900px) {
+  .entete nav { display: none; }                     /* menu masqué (menu mobile plus tard) */
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programme &amp; Contact - EventPass</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/programme.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo-icone.png" alt="" width="46" height="46">
+        <span>EventPass</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="evenements.html">Événements</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="mes-billets.html">Mes billets</a>
+        <a href="programme.html" class="actif">Contact</a>
+      </nav>
+      <a class="loupe" href="evenements.html" aria-label="Rechercher un événement">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Bandeau : icône calendrier + titre -->
+    <section class="titre-prog">
+      <div class="conteneur">
+        <span class="icone-prog">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        </span>
+        <div>
+          <h1>Programme &amp; Contact</h1>
+          <p>Consultez le calendrier et contactez-nous</p>
+        </div>
+      </div>
+      <svg class="deco-billet" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 8h104v26a11 11 0 0 0 0 22v26H8V56a11 11 0 0 0 0-22z"/><path d="M80 18v6M80 42v6M80 66v6"/></svg>
+    </section>
+
+    <div class="conteneur prog-grille">
+
+      <!-- Colonne de gauche : onglets Programme / FAQ -->
+      <section class="prog-gauche" aria-label="Programme et questions fréquentes">
+
+        <div class="onglets" role="tablist" aria-label="Programme ou FAQ">
+          <button type="button" class="onglet actif" id="onglet-programme" role="tab" aria-selected="true" aria-controls="panneau-programme">Programme</button>
+          <button type="button" class="onglet" id="onglet-faq" role="tab" aria-selected="false" aria-controls="panneau-faq" tabindex="-1">FAQ</button>
+        </div>
+
+        <!-- Onglet Programme : calendrier + liste du mois -->
+        <div class="programme" id="panneau-programme" role="tabpanel" aria-labelledby="onglet-programme">
+          <div class="calendrier">
+            <div class="cal-entete">
+              <label class="sr-only" for="choix-mois">Choisir le mois</label>
+              <select id="choix-mois"></select>
+            </div>
+            <div class="cal-semaine" aria-hidden="true">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+            </div>
+            <!-- Les jours sont placés ici par JavaScript -->
+            <div class="cal-jours" id="cal-jours"></div>
+          </div>
+
+          <div class="evt-mois">
+            <h2>Événements du mois</h2>
+            <!-- La liste est placée ici par JavaScript -->
+            <ul class="evt-liste" id="evt-liste" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <!-- Onglet FAQ : accordéon rempli par JavaScript -->
+        <div id="panneau-faq" role="tabpanel" aria-labelledby="onglet-faq" hidden>
+          <div class="faq" id="faq"></div>
+          <svg class="faq-deco" viewBox="0 0 100 100" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M92 8L8 42l34 14 14 34z"/><path d="M92 8L42 56"/></svg>
+        </div>
+      </section>
+
+      <!-- Colonne de droite : formulaire de contact -->
+      <section class="contact" aria-labelledby="titre-contact">
+        <h2 id="titre-contact">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Contactez-nous
+        </h2>
+
+        <form id="form-contact" novalidate>
+          <div class="contact-champ">
+            <label class="sr-only" for="contact-nom">Nom (obligatoire)</label>
+            <input type="text" id="contact-nom" placeholder="Nom *" autocomplete="name" aria-describedby="erreur-nom" required>
+            <p class="erreur" id="erreur-nom" role="alert"></p>
+          </div>
+
+          <div class="contact-champ">
+            <label class="sr-only" for="contact-email">Email (obligatoire)</label>
+            <input type="email" id="contact-email" placeholder="Email *" autocomplete="email" aria-describedby="erreur-email" required>
+            <p class="erreur" id="erreur-email" role="alert"></p>
+          </div>
+
+          <div class="contact-champ">
+            <label class="sr-only" for="contact-sujet">Sujet</label>
+            <select id="contact-sujet" aria-describedby="erreur-sujet" required>
+              <option value="">Sujet : Sélectionner...</option>
+              <option>Réservation</option>
+              <option>Annulation d'un billet</option>
+              <option>Accès au lieu</option>
+              <option>Tarif étudiant</option>
+              <option>Autre question</option>
+            </select>
+            <p class="erreur" id="erreur-sujet" role="alert"></p>
+          </div>
+
+          <div class="contact-champ">
+            <label class="sr-only" for="contact-message">Message (obligatoire)</label>
+            <textarea id="contact-message" rows="6" placeholder="Votre message..." aria-describedby="erreur-message" required></textarea>
+            <p class="erreur" id="erreur-message" role="alert"></p>
+          </div>
+
+          <button type="submit" class="bouton btn-envoyer">Envoyer</button>
+          <p class="confirmation-contact" id="confirmation-contact" role="status" hidden></p>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pied">
+    EventPass - Projet pédagogique. Données fictives, aucun paiement réel.
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/Storage.js"></script>
+  <script src="../js/programme.js"></script>
+</body>
+</html>

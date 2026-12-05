@@ -1,0 +1,72 @@
+/* ===== PAGE MES BILLETS ===== */
+
+/* Bandeau */
+.titre-resa { position: relative; overflow: hidden; background: linear-gradient(180deg, #e6e5fb 0%, #efedfd 100%); }
+.titre-resa .conteneur { display: flex; align-items: center; gap: 16px; padding-top: 24px; padding-bottom: 24px; }
+.titre-resa img { width: 58px; height: 58px; border-radius: 16px; transform: rotate(-10deg); box-shadow: 0 6px 16px rgba(91, 61, 245, 0.25); }
+.titre-resa h1 { font-size: 30px; font-weight: 800; }
+.titre-resa p { color: var(--gris); font-size: 15px; }
+.deco-billet { position: absolute; right: -16px; top: 6px; width: 110px; fill: none; stroke: #cfcdf5; stroke-width: 5; stroke-linecap: round; transform: rotate(-20deg); }
+
+.page-billets { max-width: 1268px; padding-top: 24px; padding-bottom: 48px; font-size: 15px; }
+
+/* Barre de recherche */
+.recherche { position: relative; }
+.page-billets .recherche { margin-top: 0; }
+.recherche input {
+  width: 100%; height: 44px; padding: 0 48px 0 16px;
+  font: inherit; font-size: 15px; color: var(--texte);
+  background: white; border: 1px solid #e8e6f5; border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(40, 20, 120, 0.05);
+}
+.page-billets .recherche input { height: 46px; padding-left: 18px; font-size: 15px; }
+.recherche input::placeholder { color: var(--gris); }
+.recherche svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--texte); pointer-events: none; }
+
+.compteur { color: var(--gris); }
+.page-billets .compteur { margin-top: 14px; font-size: 14px; }
+.liste-billets { display: grid; gap: 16px; margin-top: 12px; }
+
+/* Un billet : image | infos | QR | bouton Annuler */
+.billet { display: grid; grid-template-columns: auto 1fr auto auto; align-items: stretch; overflow: hidden; background: white; border: 1px solid #e8e6f5; border-radius: 16px; box-shadow: 0 2px 10px rgba(40, 20, 120, 0.06); }
+.billet-img { width: 150px; height: 112px; margin: 16px; align-self: center; object-fit: cover; border-radius: 12px; }
+.billet-infos { display: grid; align-content: center; gap: 4px; padding: 16px 12px 16px 0; font-size: 14px; color: var(--gris); }
+.billet-ref { font-size: 14px; font-weight: 700; color: var(--violet); }
+.billet-infos h3 { font-size: 17px; font-weight: 700; color: var(--texte); }
+.billet-infos .ligne { display: flex; align-items: center; gap: 8px; }
+.billet-infos .ligne svg { flex: none; stroke: var(--gris); }
+.billet-nom { font-size: 13px; }
+.etiquette { justify-self: start; background: var(--lavande); color: #3f27b5; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.billet-infos .etiquette { font-size: 12px; }
+
+.billet-qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px 28px; border-left: 2px dashed #d9d6f0; }
+.qr { width: 84px; height: 84px; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.lien-imprimer { display: flex; align-items: center; gap: 5px; padding: 2px 4px; font: inherit; font-size: 13px; font-weight: 600; color: var(--texte); background: none; border: 0; cursor: pointer; }
+.lien-imprimer:hover { color: var(--violet); }
+
+.billet-actions { display: flex; align-items: center; padding: 0 20px; border-left: 1px solid #e8e6f5; }
+.btn-annuler { display: flex; align-items: center; gap: 6px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 600; color: #d92d20; background: #fff5f5; border: 1px solid #f3c1c1; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
+.btn-annuler:hover { background: #fee4e2; }
+
+.lien-imprimer:focus-visible, .btn-annuler:focus-visible, .page-billets .recherche input:focus-visible { outline: 3px solid var(--violet-clair); outline-offset: 2px; }
+
+.vide { display: grid; justify-items: center; gap: 14px; padding: 40px 16px; text-align: center; color: var(--gris); background: white; border: 1px solid #e8e6f5; border-radius: 16px; }
+
+@media (max-width: 900px) {
+  .deco-billet { display: none; }
+  .titre-resa h1 { font-size: 26px; }
+  .billet { grid-template-columns: 1fr; }
+  .billet-img { width: calc(100% - 32px); height: 160px; }
+  .billet-infos { padding: 0 16px 16px; }
+  .billet-qr { flex-direction: row; justify-content: space-between; border-left: 0; border-top: 2px dashed #d9d6f0; }
+  .billet-actions { justify-content: center; padding: 14px; border-left: 0; border-top: 1px solid #e8e6f5; }
+}
+
+/* Impression d'un billet (bouton "Imprimable") */
+@media print {
+  .entete, .titre-resa, .pied, .page-billets .recherche, .compteur, .lien-imprimer, .billet-actions { display: none !important; }
+  body { background: white; }
+  body.impr-un .billet:not(.a-imprimer) { display: none; }
+  .billet { grid-template-columns: auto 1fr auto; box-shadow: none; break-inside: avoid; }
+}

@@ -1,0 +1,119 @@
+/* ===== PAGE ACCUEIL ===== */
+
+/* En-tête transparent posé sur la bannière */
+.entete.transparent {
+  position: absolute;             /* posé par-dessus la bannière */
+  top: 0; left: 0; right: 0;      /* collé en haut, sur toute la largeur */
+  z-index: 10;                    /* passe devant la bannière */
+  background: transparent;        /* on voit la photo derrière */
+}
+
+/* Grand bouton de la bannière */
+.bouton.grand { padding: 13px 26px; font-size: 16px; border-radius: 999px; } /* grand bouton en forme de pilule */
+.bouton.grand svg { width: 18px; height: 18px; }
+
+/* ===== BANNIÈRE ===== */
+.banniere {
+  position: relative;               /* repère pour placer les commandes en bas */
+  min-height: 520px;                /* hauteur de la bannière */
+  color: white;                     /* texte blanc */
+  background-color: #2a1d6e;        /* couleur de secours si la photo manque */
+  background-image: linear-gradient(135deg, #2b1a8c, #c13bd6); /* dégradé de secours */
+  background-size: cover;           /* la photo remplit toute la bannière */
+  background-position: center;      /* photo centrée */
+  transition: background-image 0.4s; /* changement de photo */
+}
+.banniere::before {
+  content: "";                      /* crée un calque vide */
+  position: absolute; inset: 0;     /* il couvre toute la bannière */
+  background: linear-gradient(90deg, rgba(10,8,40,0.88) 0%, rgba(10,8,40,0.5) 55%, rgba(10,8,40,0.25) 100%); /* voile sombre à gauche pour lire le texte */
+}
+.banniere .conteneur {
+  position: relative;               /* passe devant le voile */
+  display: flex; justify-content: space-between; /* texte à gauche, compte à rebours à droite */
+  min-height: 520px; padding-top: 70px;          /* on laisse la place à l'en-tête */
+  align-items: center;              /* centrés verticalement */
+}
+.texte-banniere h1 { font-size: 44px; line-height: 1.12; font-weight: 700; max-width: 480px; margin-bottom: 18px; } /* très grand titre */
+.texte-banniere p { font-size: 17px; line-height: 1.55; } /* sous-texte */
+.texte-banniere .affiche { font-size: 14px; color: #d9d4f2; margin: 10px 0 22px; } /* ligne "À l'affiche" */
+.compte-a-rebours {
+  align-self: flex-start; margin-top: 56px;        /* placé en haut à droite */
+  background: rgba(20, 24, 70, 0.7);               /* bleu nuit semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.2);      /* fin contour clair */
+  border-radius: 18px; padding: 18px 20px;        /* coins arrondis et espace intérieur */
+  backdrop-filter: blur(8px);                      /* floute la photo derrière */
+}
+.compte-a-rebours strong { font-size: 16px; font-weight: 600; } /* titre du bloc */
+.chiffres { display: flex; gap: 22px; margin-top: 10px; font-size: 13px; } /* 3 colonnes de chiffres */
+.chiffres div { text-align: center; }                         /* chiffre et libellé centrés */
+.chiffres span { display: block; font-size: 34px; font-weight: 700; line-height: 1.1; } /* chiffre au-dessus du libellé */
+
+/* ===== CARROUSEL : flèches et points ===== */
+.controles { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; } /* centrés en bas */
+.fleche { width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; } /* flèche ronde */
+.fleche.pleine { background: var(--violet); }            /* flèche de gauche : cercle violet */
+.points { display: flex; gap: 10px; }                    /* espace entre les points */
+.point { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.6); cursor: pointer; } /* point clair */
+.point.actif { background: var(--violet-clair); }        /* point actif : violet */
+
+/* ===== À VENIR + CATÉGORIES ===== */
+.deux-colonnes { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; padding-top: 40px; padding-bottom: 40px; } /* colonne de gauche 2 fois plus large */
+.titre-section { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; } /* titre à gauche, lien à droite */
+.titre-section h2 { font-size: 21px; font-weight: 800; } /* titre de section */
+.titre-section a { color: var(--violet); font-size: 14px; font-weight: 500; } /* lien "Voir tout" */
+.trois-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } /* 3 cartes égales */
+
+/* ===== CARTE D'ÉVÉNEMENT ===== */
+.carte {
+  background: white;                                /* fond blanc */
+  border: 1px solid #e8e6f5;                        /* fin contour */
+  border-radius: 14px; overflow: hidden;            /* coins arrondis, l'image ne dépasse pas */
+  box-shadow: 0 2px 10px rgba(40, 20, 120, 0.08);   /* légère ombre */
+  transition: transform 0.2s, box-shadow 0.2s;      /* animations douces */
+  cursor: auto;
+}
+.carte:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(40, 20, 120, 0.16); } /* survol : la carte monte */
+.vignette { height: 120px; background: linear-gradient(135deg, #2b1a8c, #c13bd6); } /* zone image, dégradé de secours */
+.vignette img { width: 100%; height: 100%; object-fit: cover; display: block; } /* image qui remplit sans se déformer */
+.infos { padding: 12px; display: grid; gap: 4px; font-size: 13px; color: var(--gris); } /* lignes espacées */
+.infos h3 { font-size: 15px; font-weight: 700; color: var(--texte); } /* titre de la carte */
+.infos .ligne { display: flex; align-items: center; gap: 6px; } /* icône et texte alignés */
+.infos .ligne svg { width: 14px; height: 14px; stroke: var(--gris); flex: none; } /* icône grise */
+.infos strong { color: var(--texte); font-size: 13px; }         /* prix en gras */
+.infos .bouton { margin-top: 4px; }                             /* espace au-dessus du bouton */
+
+/* ===== TUILES DE CATÉGORIES (2 x 2) ===== */
+.categories { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } /* 2 colonnes */
+.categorie {
+  aspect-ratio: auto; height: 84px;          /* tuiles moins hautes */
+  background: var(--lavande);                /* fond lavande */
+  border-radius: 14px;                       /* coins arrondis */
+  display: flex; flex-direction: column;     /* icône au-dessus du texte */
+  align-items: center; justify-content: center; gap: 6px; /* centrés, espacés */
+  font-size: 14px; font-weight: 600;         /* texte du libellé */
+  transition: transform 0.2s;                /* animation douce */
+}
+.categorie:hover { transform: translateY(-4px); } /* survol : la tuile monte */
+.categorie svg { width: 30px; height: 30px; stroke: var(--violet); } /* icônes violettes par défaut */
+.categorie.orange svg { stroke: #f59e0b; }         /* icônes orange pour Ateliers et Compétitions */
+
+/* ===== AVANTAGES ===== */
+.avantages { background: var(--lavande); padding-top: 40px; } /* bande lavande pleine largeur */
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: center; font-size: 15px; font-weight: 600; } /* 4 colonnes */
+.quatre svg { width: 30px; height: 30px; display: block; margin: 0 auto 10px; fill: var(--violet); stroke: var(--violet); } /* icône pleine, au-dessus du texte */
+.modalites { text-align: center; font-size: 13px; color: var(--gris); margin-top: 28px; padding-bottom: 28px; } /* phrase des modalités */
+.avantages::after { content: ""; display: block; height: 32px; background: linear-gradient(90deg, #5b3df5, #9a6bf7); border-radius: 60% 60% 0 0 / 100% 100% 0 0; } /* vague violette en bas */
+
+/* ===== PETITS ÉCRANS ===== */
+@media (max-width: 900px) {
+  .deux-colonnes, .trois-cartes { grid-template-columns: 1fr; } /* une seule colonne */
+  .quatre { grid-template-columns: 1fr 1fr; }                  /* 2 colonnes */
+  .banniere, .banniere .conteneur { min-height: 460px; }
+  .banniere .conteneur { flex-direction: column; align-items: flex-start; justify-content: center; gap: 28px; padding-bottom: 90px; } /* texte puis compte à rebours */
+  .compte-a-rebours { align-self: flex-start; margin-top: 0; } /* le compte à rebours passe sous le texte */
+  .texte-banniere h1 { font-size: 32px; }                      /* titre plus petit */
+  .texte-banniere p { font-size: 15px; }
+  .points { gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 200px; } /* 12 points : plus serrés, sur 2 lignes si besoin */
+  .vignette { height: 150px; }
+}

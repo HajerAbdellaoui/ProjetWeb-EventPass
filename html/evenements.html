@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements - EventPass</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/evenements.css">
+</head>
+<body>
+
+  <!-- En-tête : identique à celui de l'accueil, avec le lien actif sur "Événements" -->
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo-icone.png" alt="" width="46" height="46">
+        <span>EventPass</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="evenements.html" class="actif">Événements</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="mes-billets.html">Mes billets</a>
+        <a href="programme.html">Contact</a>
+      </nav>
+      <a class="loupe" href="#recherche" aria-label="Rechercher un événement">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Bandeau lavande avec le titre -->
+    <section class="titre-page">
+      <h1>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        Catalogue des événements
+      </h1>
+      <p>Trouvez l'événement qui vous correspond</p>
+    </section>
+
+    <section class="conteneur">
+
+      <!-- Barre de recherche -->
+      <div class="recherche">
+        <input type="text" id="recherche" placeholder="Rechercher un événement..." aria-label="Rechercher un événement" autocomplete="off">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </div>
+
+      <!-- Filtres : catégories, dates et villes sont remplies par JavaScript -->
+      <div class="filtres">
+        <select id="filtre-categorie" aria-label="Filtrer par catégorie"></select>
+        <select id="filtre-date" aria-label="Filtrer par date"></select>
+        <select id="filtre-ville" aria-label="Filtrer par ville"></select>
+        <select id="filtre-tarif" aria-label="Filtrer par tarif">
+          <option value="">Tous les tarifs</option>
+          <option value="gratuit">Gratuit</option>
+          <option value="moins20">Moins de 20 TND</option>
+          <option value="20-30">20 à 30 TND</option>
+          <option value="plus30">Plus de 30 TND</option>
+        </select>
+        <select id="tri" class="tri" aria-label="Trier les événements">
+          <option value="date">Trier par : Date</option>
+          <option value="prix-asc">Trier par : Prix croissant</option>
+          <option value="prix-desc">Trier par : Prix décroissant</option>
+        </select>
+      </div>
+
+      <!-- Compteur de résultats -->
+      <p class="compteur" id="compteur" aria-live="polite"></p>
+
+      <!-- Les cartes sont placées ici par JavaScript -->
+      <div class="grille" id="liste"></div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    EventPass - Projet pédagogique. Données fictives, aucun paiement réel.
+  </footer>
+
+  <!-- Fenêtre de détails (ouverte par JavaScript quand on clique sur une carte) -->
+  <dialog class="modale" id="modale" aria-labelledby="modale-titre-page">
+    <div class="modale-entete">
+      <h2 id="modale-titre-page">Détails de l'événement</h2>
+      <button type="button" class="modale-x" id="modale-x" aria-label="Fermer la fenêtre">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="modale-resume">
+      <img id="modale-image" src="" alt="" width="140" height="100">
+      <div>
+        <h3 id="modale-titre"></h3>
+        <span class="etiquette" id="modale-categorie"></span>
+        <p id="modale-date"></p>
+        <p id="modale-lieu"></p>
+      </div>
+    </div>
+
+    <div class="modale-onglets" role="tablist" aria-label="Informations sur l'événement">
+      <button type="button" role="tab" class="actif" data-onglet="programme" aria-selected="true">Programme</button>
+      <button type="button" role="tab" data-onglet="lieu" aria-selected="false" tabindex="-1">Lieu</button>
+      <button type="button" role="tab" data-onglet="conditions" aria-selected="false" tabindex="-1">Conditions</button>
+    </div>
+    <div class="modale-contenu" id="modale-contenu" role="tabpanel"></div>
+
+    <div class="modale-actions">
+      <a class="bouton" id="modale-reserver" href="reservation.html">Réserver</a>
+      <button type="button" class="bouton-bord" id="modale-fermer">Fermer</button>
+    </div>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/Storage.js"></script>
+  <script src="../js/evenements.js"></script>
+</body>
+</html>

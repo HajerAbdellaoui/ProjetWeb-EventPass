@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservation - EventPass</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/reservation.css">
+</head>
+<body>
+
+  <!-- En-tête : le lien "Réservation" est souligné par reservation.js (seulement si on arrive par le menu) -->
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo-icone.png" alt="" width="46" height="46">
+        <span>EventPass</span>
+      </a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="evenements.html">Événements</a>
+        <a href="reservation.html">Réservation</a>
+        <a href="mes-billets.html">Mes billets</a>
+        <a href="programme.html">Contact</a>
+      </nav>
+      <a class="loupe" href="evenements.html" aria-label="Rechercher un événement">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Bandeau lavande -->
+    <section class="titre-resa">
+      <div class="conteneur">
+        <img src="../images/logo-icone.png" alt="" width="76" height="76">
+        <div>
+          <h1>Réservation</h1>
+          <p>Réservez vos places en quelques clics</p>
+        </div>
+      </div>
+      <!-- Billet décoratif -->
+      <svg class="deco-billet" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 8h104v26a11 11 0 0 0 0 22v26H8V56a11 11 0 0 0 0-22z"/><path d="M80 18v6M80 42v6M80 66v6"/></svg>
+    </section>
+
+    <section class="conteneur">
+
+      <div class="resa-grille" id="grille">
+
+        <!-- ===== Formulaire (colonne de gauche) ===== -->
+        <form id="formulaire" novalidate>
+
+          <section>
+            <h2>1. Choisissez votre événement</h2>
+            <div class="choix-evt">
+              <button type="button" id="evt-bouton" aria-haspopup="listbox" aria-expanded="false">
+                <img id="evt-image" src="" alt="">
+                <span id="evt-texte"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <ul class="liste-evt" id="evt-liste" hidden></ul>
+            </div>
+          </section>
+
+          <section>
+            <h2>2. Sélectionnez votre billet</h2>
+            <div class="billets" role="radiogroup" aria-label="Type de billet">
+              <label><input type="radio" name="billet" value="Normal" checked><span>Normal</span><span data-prix="Normal"></span></label>
+              <label><input type="radio" name="billet" value="Étudiant"><span>Étudiant</span><span data-prix="Étudiant"></span></label>
+              <label><input type="radio" name="billet" value="VIP"><span>VIP</span><span data-prix="VIP"></span></label>
+            </div>
+          </section>
+
+          <section>
+            <h2>3. Quantité (1 à 5)</h2>
+            <div class="quantite">
+              <button type="button" id="moins" aria-label="Diminuer la quantité">−</button>
+              <input type="number" id="qte" value="1" min="1" max="5" aria-label="Quantité">
+              <button type="button" id="plus" aria-label="Augmenter la quantité">+</button>
+              <span class="places-dispo dispo" id="places"></span>
+            </div>
+          </section>
+
+          <section>
+            <h2>4. Vos coordonnées</h2>
+            <div class="champ">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+              <input type="text" id="nom" placeholder="Nom complet *" aria-label="Nom complet" autocomplete="name">
+              <p class="erreur" id="erreur-nom"></p>
+            </div>
+            <div class="champ">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <input type="email" id="email" placeholder="Email *" aria-label="Email" autocomplete="email">
+              <p class="erreur" id="erreur-email"></p>
+            </div>
+          </section>
+
+          <section>
+            <h2>5. Code promotionnel (optionnel)</h2>
+            <div class="promo">
+              <input type="text" id="promo" placeholder="Entrez votre code" aria-label="Code promotionnel" autocomplete="off">
+              <button type="button" class="bouton" id="appliquer">Appliquer</button>
+            </div>
+            <p class="promo-msg" id="promo-msg" aria-live="polite"></p>
+          </section>
+
+        </form>
+
+        <!-- ===== Récapitulatif (colonne de droite) ===== -->
+        <aside class="recap">
+          <h2>Récapitulatif</h2>
+          <div class="recap-carte">
+            <img id="recap-image" src="" alt="">
+            <div class="recap-entete">
+              <h3 id="recap-titre"></h3>
+              <p id="recap-infos"></p>
+            </div>
+            <div class="recap-ligne" id="recap-billet"></div>
+            <div class="recap-ligne" id="recap-qte"></div>
+            <div class="recap-ligne">
+              <div class="recap-prix"><span>Sous-total :</span><strong id="recap-sous"></strong></div>
+              <div class="recap-prix reduc"><span>Réduction :</span><strong id="recap-reduc"></strong></div>
+            </div>
+            <div class="recap-total"><span>Total :</span><strong id="recap-total"></strong></div>
+          </div>
+          <button type="submit" form="formulaire" class="bouton btn-confirmer" id="confirmer">Confirmer la réservation</button>
+          <p class="message-resa" id="message-resa" role="alert"></p>
+          <p class="simulation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            Aucune transaction réelle, ceci est une simulation.
+          </p>
+        </aside>
+      </div>
+
+      <!-- ===== Confirmation (affichée après validation) ===== -->
+      <div class="confirmation" id="confirmation" hidden>
+        <h2>Réservation confirmée !</h2>
+        <p id="conf-details"></p>
+        <span class="ref" id="conf-ref"></span>
+        <p>Simulation : aucun paiement réel ni email n'a été envoyé.</p>
+        <div class="actions">
+          <a class="bouton" href="mes-billets.html">Voir mes billets</a>
+          <a class="bouton clair" href="reservation.html">Nouvelle réservation</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="pied">
+    EventPass - Projet pédagogique. Données fictives, aucun paiement réel.
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/reservation.js"></script>
+</body>
+</html>
